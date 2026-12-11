@@ -1,0 +1,80 @@
+/* ---------------------------------------------------------------- ID cards */
+.id { position: relative; border-radius: 26px; aspect-ratio: 1.58; --mx: 50%; --my: 50%; }
+/* its own layer only where it tilts under a mouse: a row of them on a phone is just memory */
+@media (hover: hover) and (pointer: fine) { .id { will-change: transform; } }
+.idBtn {
+  appearance: none; border: 0; position: relative; width: 100%; height: 100%; text-align: left; cursor: pointer; overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr auto auto; gap: 6px; padding: 20px 22px; border-radius: inherit;
+  background: var(--c-bg); color: var(--c-fg); box-shadow: 0 30px 50px -30px rgba(7, 12, 74, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.4s;
+}
+.id:hover .idBtn { box-shadow: 0 40px 70px -30px rgba(7, 12, 74, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.active .idBtn { outline: 3px solid var(--blue); outline-offset: 4px; }
+.sheen {
+  position: absolute; inset: -40%; pointer-events: none; opacity: 0; transition: opacity 0.4s; mix-blend-mode: overlay;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), transparent 32%),
+    conic-gradient(from 120deg at var(--mx) var(--my), rgba(255, 120, 200, 0.18), rgba(120, 200, 255, 0.18), rgba(255, 240, 140, 0.18), rgba(255, 120, 200, 0.18));
+}
+.id:hover .sheen { opacity: 1; }
+.idTop { display: flex; justify-content: space-between; align-items: center; }
+.idKind { display: inline-flex; align-items: center; gap: 6px; font: 700 10px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
+.idChip { width: 34px; height: 26px; border-radius: 6px; display: grid; place-items: center; background: linear-gradient(135deg, #e8d08a, #b8913e); color: rgba(60, 40, 0, 0.7); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.idChip svg { height: 16px; width: auto; }
+.idName { align-self: end; font: 400 clamp(36px, 4vw, 48px)/0.88 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
+.idLines { display: grid; gap: 2px; font: 550 13px/1.35 var(--sans); opacity: 0.85; }
+.idChips { display: flex; flex-wrap: wrap; gap: 5px; }
+.idChips span { font: 600 10.5px/1 var(--sans); padding: 4px 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); }
+.idFoot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.idCode { font: 600 10.5px/1 var(--mono); letter-spacing: 0.12em; opacity: 0.6; }
+.idGo { display: inline-flex; align-items: center; gap: 4px; font: 700 12px/1 var(--sans); padding: 7px 11px; border-radius: 99px; background: var(--c-fg); color: var(--c-bg); transform: translateY(4px); opacity: 0; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; }
+.id:hover .idGo, .idBtn:focus-visible .idGo { transform: none; opacity: 1; }
+.idWaves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; pointer-events: none; opacity: 0.14; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.tBlue { --c-bg: var(--blue); --c-fg: var(--bone); }
+.tInk { --c-bg: var(--ink); --c-fg: var(--bone); }
+.tDeep { --c-bg: #0c1478; --c-fg: var(--bone); }
+.tCoral { --c-bg: var(--coral); --c-fg: var(--ink); }
+.tBone { --c-bg: var(--bone-2); --c-fg: var(--ink); }
+.tPaper { --c-bg: var(--paper); --c-fg: var(--ink); }
+.tBlueSoft { --c-bg: #dfe3fb; --c-fg: var(--blue-deep); }
+.tBone .idChips span, .tPaper .idChips span, .tBlueSoft .idChips span { background: rgba(10, 13, 38, 0.07); }
+
+/* ---------------------------------------------------------------- boarding-pass ticket */
+.ticket {
+  --t-bg: var(--paper); --t-fg: var(--ink); --notch: 14px;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; border-radius: 24px; color: var(--t-fg);
+  filter: drop-shadow(0 20px 30px rgba(7, 12, 74, 0.14));
+}
+.ticket > * { background: var(--t-bg); }
+.tMain { padding: clamp(18px, 2.2vw, 26px); border-radius: 24px 0 0 24px;
+  -webkit-mask: radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.ticket:not(:has(.tStub)) .tMain { border-radius: 24px; -webkit-mask: none; mask: none; }
+.tPerf { width: 2px; background: transparent !important; background-image: linear-gradient(var(--t-fg) 50%, transparent 0) !important; background-size: 2px 9px !important; opacity: 0.25; margin: 18px 0; }
+.tStub { padding: clamp(18px, 2.2vw, 26px); border-radius: 0 24px 24px 0; min-width: 140px; display: grid; align-content: space-between; gap: 10px;
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.k_blue { --t-bg: var(--blue); --t-fg: var(--bone); }
+.k_ink { --t-bg: var(--ink); --t-fg: var(--bone); }
+.live { filter: drop-shadow(0 0 0 rgba(22, 38, 214, 0.4)) drop-shadow(0 24px 34px rgba(22, 38, 214, 0.28)); }
+@media (max-width: 640px) {
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .tMain { border-radius: 24px 24px 0 0;
+    -webkit-mask: radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat; }
+  .tPerf { width: auto; height: 2px; margin: 0 18px; background-image: linear-gradient(90deg, var(--t-fg) 50%, transparent 0) !important; background-size: 9px 2px !important; }
+  .tStub { border-radius: 0 0 24px 24px; min-width: 0;
+    -webkit-mask: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat; }
+}
+
+/* ---------------------------------------------------------------- market tag */
+.tag {
+  position: relative; padding: 22px 22px 22px 46px; border-radius: 10px 22px 22px 10px; background: var(--paper); border: 1px solid var(--line);
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+  box-shadow: var(--shadow);
+}
+/* the eyelet sits mid-height on a short tag, but never lower than 120px: on a tall tag (a phone) it stays up top with its string */
+.hole { position: absolute; left: 14px; top: min(50%, 120px); width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--bone); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(10, 13, 38, 0.08); }
+.string { position: absolute; left: 2px; top: -6px; width: 24px; height: calc(min(50%, 120px) + 4px); fill: none; stroke: #b8913e; stroke-width: 1.6; vector-effect: non-scaling-stroke; opacity: 0.8; pointer-events: none; }
+.g_blue { background: var(--blue); color: var(--bone); border-color: transparent; }
+.g_bad { background: var(--bad-tint); border-color: rgba(210, 59, 43, 0.25); }

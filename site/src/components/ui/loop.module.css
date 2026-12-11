@@ -1,0 +1,17 @@
+/* LoopRail: a straight row that LoopRail translates; the set is rendered twice
+   so the loop never shows a gap. Card width comes from --loop-card. */
+.stage {
+  --loop-card: clamp(230px, 18vw, 330px);
+  --loop-gap: 18px;
+  position: relative; overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  padding-block: 10px 34px; cursor: grab;
+}
+.stage[data-drag] { cursor: grabbing; }
+.stage[data-drag] .slot { pointer-events: none; }
+.track { display: flex; gap: var(--loop-gap); width: max-content; will-change: transform; }
+.still { cursor: auto; }
+.still .track { margin-inline: auto; }
+.slot { flex: none; width: var(--loop-card); display: flex; }
+.slot > * { flex: 1; min-width: 0; }
+.slot img { -webkit-user-drag: none; }
+@media (max-width: 760px) { .stage { --loop-card: 68vw; --loop-gap: 14px; } }

@@ -1,0 +1,7 @@
+.dot, .ring { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; border-radius: 50%; }
+.dot { width: 7px; height: 7px; background: var(--blue); mix-blend-mode: multiply; will-change: transform; }
+.ring {
+  width: 34px; height: 34px; border: 1.5px solid var(--blue); display: grid; place-items: center;
+  background: rgba(22, 38, 214, 0.06);
+}
+.label { font: 700 4.4px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }

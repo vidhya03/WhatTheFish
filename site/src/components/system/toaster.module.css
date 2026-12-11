@@ -1,0 +1,11 @@
+.root { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 120; display: grid; gap: 10px; justify-items: center; width: min(92vw, 520px); pointer-events: none; }
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; border-radius: 999px;
+  background: var(--ink); color: var(--bone); box-shadow: 0 20px 40px -18px rgba(7, 12, 74, 0.6); font: 550 14px/1.35 var(--sans);
+}
+.icon { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--fresh); color: #fff; flex: none; }
+.error .icon { background: var(--bad); }
+.info .icon { background: var(--blue); }
+.msg { flex: 1; }
+.x { appearance: none; border: 0; background: rgba(255, 255, 255, 0.08); color: inherit; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none; }
+@media (max-width: 820px) { .root { bottom: 96px; } }

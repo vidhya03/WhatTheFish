@@ -1,0 +1,71 @@
+/* The hero voice shared by every full-bleed hero (see Hero.tsx). Size comes from the page. */
+
+/* ---- the title: three voices */
+.title { margin: 0; text-transform: uppercase; }
+/* the shadow sits on the still words only: a filter over the whole title would be redrawn with every frame of the tide */
+.title > span { display: inline-block; position: relative; white-space: nowrap; }
+.wSolid { text-shadow: 0 10px 36px rgba(5, 8, 40, 0.35); }
+.wSerif { font: italic 400 1.08em/0.85 var(--serif); text-transform: lowercase; letter-spacing: -0.035em; filter: drop-shadow(0 10px 30px rgba(5, 8, 40, 0.3)); }
+.wSerif > div {
+  padding: 0 0.07em; margin: 0 -0.07em; /* room for the italic overhang so the gradient clip doesn't shave it */
+  background: linear-gradient(180deg, #fff6ee 8%, #ffbe9c 52%, #ff6a45 96%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.wOutline, .wOutline > div { color: transparent; -webkit-text-stroke: max(1.5px, 0.014em) var(--bone); }
+/* each letter carries a filled twin that is masked by a moving wave: the tide */
+.wOutline > div::after {
+  content: attr(data-c); position: absolute; left: 0; top: 0; pointer-events: none;
+  -webkit-text-stroke: 0; color: transparent;
+  background: linear-gradient(180deg, #ffffff 0%, #f2efe6 45%, #ffcfb6 80%, #ff9a72 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 400' preserveAspectRatio='none'%3E%3Cpath d='M0 100 Q30 84 60 100 T120 100 V400 H0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 400' preserveAspectRatio='none'%3E%3Cpath d='M0 100 Q30 84 60 100 T120 100 V400 H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 1.2em 4em; mask-size: 1.2em 4em;
+  -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
+  -webkit-mask-position: calc(var(--wx) - var(--ox, 0px)) var(--wy); mask-position: calc(var(--wx) - var(--ox, 0px)) var(--wy);
+  animation: waveX 2.2s linear infinite, tide 5.5s ease-in-out 1.4s infinite alternate backwards;
+}
+@keyframes waveX { from { --wx: 0px; } to { --wx: 1.2em; } }
+@keyframes tide { from { --wy: -0.35em; } to { --wy: -1.16em; } }
+
+/* ---- the buttons */
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; width: max-content; max-width: 100%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cta { gap: 12px; }
+/* letters roll up one by one: each glyph carries its twin in a text-shadow one line below */
+.roll { display: inline-flex; height: 1.2em; line-height: 1.2; overflow: hidden; }
+.roll > span { display: inline-block; text-shadow: 0 1.2em currentColor; transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1); transition-delay: calc(var(--i) * 14ms); }
+.cta:hover .roll > span { transform: translateY(-1.2em); }
+/* arrows fly out and a fresh one flies in */
+.ico { position: relative; display: inline-grid; width: 18px; height: 18px; overflow: hidden; flex: none; }
+.ico > svg { grid-area: 1 / 1; transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1); }
+.icoUp > svg:last-child { transform: translate(-130%, 130%); }
+.cta:hover .icoUp > svg:first-child { transform: translate(130%, -130%); }
+.cta:hover .icoUp > svg:last-child { transform: none; transition-delay: 0.08s; }
+.icoDown { animation: bob 1.5s ease-in-out infinite; }
+.icoDown > svg:last-child { transform: translateY(-130%); }
+.cta:hover .icoDown { animation-play-state: paused; }
+.cta:hover .icoDown > svg:first-child { transform: translateY(130%); }
+.cta:hover .icoDown > svg:last-child { transform: none; transition-delay: 0.08s; }
+@keyframes bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+/* main CTA: a sonar ping, a fish-scale sheen sweeping across, and a sunset fill on hover */
+.ctaMain.ctaMain { animation: ping 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.ctaMain::before {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(109, 255, 183, 0.45) 30%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 106, 69, 0.45) 70%, transparent 100%);
+  transform: translateX(-120%) skewX(-18deg); animation: shine 3.6s ease-in-out 1.8s infinite;
+}
+.ctaMain.ctaMain::after { background: linear-gradient(110deg, #ff6a45 0%, #ffb37a 55%, #6dffb7 120%); }
+@keyframes shine { 0% { transform: translateX(-120%) skewX(-18deg); } 45%, 100% { transform: translateX(360%) skewX(-18deg); } }
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(242, 239, 230, 0.55), 0 18px 44px -18px rgba(255, 106, 69, 0.7); }
+  70%, 100% { box-shadow: 0 0 0 18px rgba(242, 239, 230, 0), 0 18px 44px -18px rgba(255, 106, 69, 0.7); }
+}
+/* no backdrop blur: it would re-sample the hero video every frame */
+.ctaGhost.ctaGhost { --bg: rgba(10, 13, 38, 0.28); }
+
+@media (max-width: 720px) { .title > span { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) {
+  .wOutline > div::after { animation: none; --wy: -1.2em; }
+  .ctaMain.ctaMain, .ctaMain::before, .icoDown { animation: none; }
+}

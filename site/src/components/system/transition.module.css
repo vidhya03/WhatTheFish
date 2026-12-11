@@ -1,0 +1,7 @@
+.root { position: fixed; inset: 0; z-index: 150; visibility: hidden; pointer-events: none; }
+.layer { position: absolute; inset: 0; transform: translateY(100%); }
+.ink { background: var(--ink); }
+.blue { background: var(--blue); display: grid; place-items: center; }
+.center { display: grid; justify-items: center; gap: 18px; color: var(--bone); }
+.mark { background: var(--bone) !important; color: var(--blue) !important; }
+.label { font: 400 clamp(44px, 8vw, 120px)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }

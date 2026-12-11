@@ -1,0 +1,4 @@
+.shark { display: block; max-width: none; overflow: visible; fill: currentColor; }
+/* closes the hairline where the head/W and H/tail were cut apart */
+.shark [data-seam] { stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.shark [data-lid] { opacity: 0; }

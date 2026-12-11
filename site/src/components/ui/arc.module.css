@@ -1,0 +1,21 @@
+/* ArcRail: one row of cards on a wide arc. Each slot is pinned to the top centre
+   of the stage and moved onto the arc by ArcRail (translate + rotate about its
+   bottom centre, which is the point that rides the arc). */
+.stage {
+  --arc-card: clamp(236px, 21vw, 292px);
+  --arc-pad: 14px;
+  position: relative; overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  height: calc(var(--arc-h, 560px) + var(--arc-pad) + 40px);
+  cursor: grab;
+}
+.stage[data-drag] { cursor: grabbing; }
+.stage[data-drag] .slot { pointer-events: none; }
+.still { cursor: auto; }
+.slot {
+  position: absolute; top: var(--arc-pad); left: 50%; width: var(--arc-card); margin-left: calc(var(--arc-card) / -2);
+  transform-origin: 50% 100%; will-change: transform; opacity: 0; transition: opacity 0.6s;
+}
+.stage[data-on] .slot { opacity: 1; }
+.slot > * { height: 100%; }
+.slot img { -webkit-user-drag: none; }
+@media (prefers-reduced-motion: reduce) { .slot { transition: none; } }

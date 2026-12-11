@@ -1,0 +1,41 @@
+.root { position: fixed; inset: 0; z-index: 200; color: var(--ink); pointer-events: auto; overflow: hidden; }
+/* plain page: just bone, no texture, no colour */
+.panel { position: absolute; inset: 0; background: var(--bone); will-change: clip-path; }
+
+.stage { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 0 var(--pad) 8vh; pointer-events: none; }
+
+/* the logo's resting box; --sea is where the surface sits, as a fraction of its height */
+.scene { --sea: 1.07; position: relative; width: clamp(240px, 46vw, 580px); }
+.sky {
+  position: absolute; inset: 0;
+  clip-path: polygon(-100vw -100vh, calc(100% + 100vw) -100vh, calc(100% + 100vw) calc(var(--sea) * 100%), -100vw calc(var(--sea) * 100%));
+}
+.logo, .jump { position: absolute; inset: 0; }
+.logo { z-index: 2; will-change: transform; }
+.jump { will-change: transform; }
+.shark { width: 100%; height: auto; }
+
+.water {
+  position: absolute; left: -20%; right: -20%; top: calc(var(--sea) * 100%); height: 1.5px; margin-top: -0.75px;
+  background: var(--line-2); transform-origin: 50% 50%; overflow: hidden;
+}
+.fill { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+.count { position: absolute; right: -20%; top: calc(var(--sea) * 100% + 12px); font: 600 10.5px/1 var(--mono); letter-spacing: 0.12em; font-variant-numeric: tabular-nums; color: var(--muted); }
+.error { position: absolute; left: -20%; right: -20%; top: calc(var(--sea) * 100% + 34px); text-align: center; font: 600 10.5px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bad); }
+
+.rings, .drops { position: absolute; inset: 0; pointer-events: none; }
+.drop { position: absolute; border-radius: 50%; background: var(--ink); margin: -3px 0 0 -3px; }
+.ring { position: absolute; width: 80px; height: 12px; margin: -6px 0 0 -40px; border-radius: 50%; border: 1.5px solid var(--ink); }
+
+.skip {
+  position: absolute; z-index: 4; left: 50%; bottom: clamp(20px, 4vh, 40px); transform: translateX(-50%);
+  appearance: none; border: 1.5px solid var(--line-2); background: transparent; color: var(--ink-2);
+  font: 600 11px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 16px; border-radius: 999px; cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.skip:hover { background: var(--ink); border-color: var(--ink); color: var(--bone); }
+@media (max-width: 640px) {
+  .water { left: -6%; right: -6%; }
+  .count { right: -6%; }
+  .error { left: -6%; right: -6%; }
+}

@@ -1,0 +1,29 @@
+.logo {
+  --gap: 0.14em;
+  font-family: var(--display);
+  text-transform: uppercase;
+  line-height: 0.8;
+  color: currentColor;
+  white-space: nowrap;
+  user-select: none;
+}
+.w { display: inline-flex; }
+.ch { display: inline-block; will-change: transform; }
+.q { display: inline-flex; align-items: flex-end; }
+.hook { display: block; height: 1.09em; width: auto; margin-bottom: -0.035em; overflow: visible; }
+
+/* one line, for the navbar */
+.logo[data-layout="inline"] { display: inline-flex; align-items: flex-end; gap: var(--gap); font-size: 26px; letter-spacing: 0.01em; }
+.logo[data-layout="inline"] .l1,
+.logo[data-layout="inline"] .l2 { display: inline-flex; align-items: flex-end; gap: var(--gap); }
+.logo[data-layout="inline"] .q { margin-left: -0.02em; }
+
+/* the poster lock-up: "WHAT THE" stretched across the top of a giant "FISH?" */
+.logo[data-layout="stacked"] { display: inline-grid; justify-items: stretch; font-size: clamp(120px, 27vw, 340px); }
+.logo[data-layout="stacked"] .l1 { display: flex; justify-content: space-between; font-size: 0.262em; letter-spacing: 0.06em; margin-bottom: 0.38em; padding-inline: 0.04em; }
+.logo[data-layout="stacked"] .l1 .w { gap: 0.02em; }
+.logo[data-layout="stacked"] .l2 { display: inline-flex; align-items: flex-end; gap: 0.02em; }
+.logo[data-layout="stacked"] .q { margin-left: 0.03em; }
+
+.mark { display: inline-grid; place-items: center; border-radius: 50%; background: var(--blue); color: var(--bone); }
+.markHook { height: 64%; width: auto; }
