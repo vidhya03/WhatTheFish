@@ -80,6 +80,18 @@ Then open http://localhost:8000. The browser version is the app seen from three 
 
 The graph lives in the page and resets on reload.
 
+### Or the full website: `site/`
+
+`site/` is the demo grown into a full website built with Next.js, still with RelateDB running in the browser. It has a demo hub, a customer shop, a fisherman app and an operator console, which you can open in separate tabs and which update each other live, plus a public page for tracing a pack. It uses real ECR footage and photos, works on phones and laptops, and is live at https://whatthefish-24u.pages.dev.
+
+```bash
+cd site
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000. See [site/README.md](site/README.md) for what each app does, how it works, and how to build, export and deploy it.
+
 ### Real photo scans (optional)
 
 Without a key, the scan runs in **demo mode**: it uses the species the fisherman declared and shows a clearly labelled sample score, so everything works offline. To check real photos, set an Anthropic API key and any vision-capable model id before starting:
@@ -123,6 +135,7 @@ whatthefish/
   seed_data.py   kuppams, boats, species, customers and their preferences
   static/        the demo page, the pack journey page, brand styles, graph drawing
 data/whatthefish.rl   the sample graph
+site/                 the website (Next.js): hub, customer, fisherman, operator, trace
 scripts/build_sample_graph.py
 tests/test_story.py
 ```
