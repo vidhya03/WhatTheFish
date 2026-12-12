@@ -1,0 +1,9 @@
+# Netlify builds the static site in site/ (see site/README.md).
+[build]
+  base    = "site"
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  EXPORT       = "1"
+  NODE_VERSION = "22"
