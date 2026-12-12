@@ -45,6 +45,19 @@ Every question the business asks is a walk through relationships: *who wants thi
 (Pack)-[:SHIPPED_VIA]->(Courier)
 ```
 
+## How it uses Relate
+
+**Mode: single file.** The graph is stored in one embedded RelateDB file, [`data/whatthefish.rl`](data/whatthefish.rl), committed to this repo so judges can inspect it. The Python app opens it with `relate.connect("data/whatthefish.rl")` and runs every step as Cypher: certify the trip, land the catch, match customers, compute yield, allocate, pack, trace and recall. The browser version in `web/` runs the same graph with RelateDB compiled to WebAssembly.
+
+**Why single file:** a day's catch for a fishing village is one small graph. One embedded file needs no server, so a judge can clone the repo and open it straight away, and it can be copied to a fisherman's phone or a kiosk at the kuppam.
+
+See the stored graph without running the app (5 packs, for Arjun, Priya, Karthik, Rahul and Lakshmi):
+
+```bash
+pip install -r requirements.txt
+python -c "import relate; db = relate.connect('data/whatthefish.rl'); print(list(db.execute('MATCH (p:Pack)-[:FOR]->(c:Customer) RETURN p.id AS pack, c.name AS customer')))"
+```
+
 ## Run it
 
 Needs Python 3.10 or newer.
